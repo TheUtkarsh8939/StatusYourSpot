@@ -25,6 +25,10 @@ uvicorn main:app --reload --port 8000
 Open http://localhost:8000
 
 ## Notes
-- Tokens are stored in memory and tied to your browser session (good for local dev).
-- Slack sync runs only when Spotify and Slack are connected and the toggle is enabled.
+- Tokens and sync preferences are stored in a local SQLite file (default `app.db`).
+- Background sync runs on the server every 5 seconds and keeps Slack updated even when the tab is closed.
 - This is not production hardened. Use HTTPS and server-side storage in production.
+
+## Optional settings
+- `DB_PATH` to change the SQLite file location (default `app.db`).
+- `SYNC_INTERVAL_SEC` to change the sync cadence (default `5`).
