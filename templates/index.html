@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Status Your Spot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Status Your Spot</p>
+        <h1>See what you are listening to, live.</h1>
+        <p class="subhead">Connect Spotify and keep a beautiful, minimal now-playing card refreshed in real time.</p>
+      </div>
+      <div class="actions">
+        <div class="action-group">
+          <p class="action-label">Spotify</p>
+          {% if connected %}
+          <button class="btn secondary" id="logoutBtn">Disconnect</button>
+          {% else %}
+          <a class="btn primary" href="/login">Sign in</a>
+          {% endif %}
+        </div>
+        <div class="action-group">
+          <p class="action-label">Slack</p>
+          {% if slack_connected %}
+          <button class="btn secondary" id="slackLogoutBtn">Disconnect</button>
+          {% else %}
+          <a class="btn primary" href="/slack/login">Sign in</a>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <section class="card" id="nowPlaying">
+      <div class="cover" id="cover"></div>
+      <div class="details">
+        <p class="label">Now playing</p>
+        <h2 id="track">Not connected</h2>
+        <p class="meta" id="artist">Sign in to see your live status.</p>
+        <div class="progress">
+          <span id="progressFill"></span>
+        </div>
+        <p class="time" id="time">--:--</p>
+      </div>
+    </section>
+
+    <section class="note">
+      <div>
+        <p class="label">Slack Sync</p>
+        <p class="meta">When enabled, your Slack status mirrors your current track.</p>
+      </div>
+      <label class="switch">
+        <input
+          type="checkbox"
+          id="syncToggle"
+          {% if sync_enabled %}checked{% endif %}
+          {% if not (connected and slack_connected) %}disabled{% endif %}
+        />
+        <span class="slider"></span>
+      </label>
+    </section>
+  </main>
+
+  <script>
+    window.APP_CONNECTED = {{ 'true' if connected else 'false' }};
+    window.APP_SLACK_CONNECTED = {{ 'true' if slack_connected else 'false' }};
+    window.APP_SYNC_ENABLED = {{ 'true' if sync_enabled else 'false' }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
